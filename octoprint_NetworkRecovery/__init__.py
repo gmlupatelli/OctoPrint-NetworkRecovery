@@ -37,7 +37,7 @@ class NetworkRecoveryPlugin(
             dict(
                 type="settings",
                 name="Network Recovery Settings",
-                custom_bindings=True,
+                custom_bindings=False,
                 template="networkrecovery_settings.jinja2"
             )
         ]
@@ -141,8 +141,7 @@ class NetworkRecoveryPlugin(
     def _is_print_active(self):
         try:
             printer = self._printer
-            return (
-                printer is not None and
+            return printer is not None and (
                 printer.is_printing() or printer.is_paused()
             )
         except Exception:
@@ -192,7 +191,7 @@ class NetworkRecoveryPlugin(
 
 
 __plugin_name__ = "Network Recovery"
-__plugin_version__ = "0.0.2"
+__plugin_version__ = "0.0.3"
 __plugin_description__ = "Monitors network connectivity and automatically recovers with progressive recovery stages"
 __plugin_pythoncompat__ = ">=2.7,<4"
 
