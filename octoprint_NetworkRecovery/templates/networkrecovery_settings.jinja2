@@ -27,6 +27,9 @@
         </label>
         <label>{{ _('Delay (seconds):') }}</label>
         <input type="number" class="input-small" min="10" data-bind="value: settings.plugins.networkrecovery.interface_reset_delay">
+        <label>{{ _('Reset Command:') }}</label>
+        <textarea class="input-block-level" rows="2" data-bind="value: settings.plugins.networkrecovery.interface_reset_command" placeholder="sudo ip link set wlan0 down && sudo ip link set wlan0 up && sudo ip link set eth0 down && sudo ip link set eth0 up"></textarea>
+        <button type="button" class="btn btn-mini" data-bind="click: function() { settings.plugins.networkrecovery.interface_reset_command('sudo ip link set wlan0 down && sudo ip link set wlan0 up && sudo ip link set eth0 down && sudo ip link set eth0 up'); }">{{ _('Restore default command') }}</button>
         <p class="help-block">{{ _('After network failure, how long before resetting interfaces (ip link down/up)') }}</p>
     </div>
 </div>
@@ -42,6 +45,7 @@
         <input type="number" class="input-small" min="60" data-bind="value: settings.plugins.networkrecovery.network_restart_delay">
         <label>{{ _('Restart Command:') }}</label>
         <textarea class="input-block-level" rows="2" data-bind="value: settings.plugins.networkrecovery.network_restart_command" placeholder="sudo systemctl restart networking && sudo systemctl restart dhcpcd"></textarea>
+        <button type="button" class="btn btn-mini" data-bind="click: function() { settings.plugins.networkrecovery.network_restart_command('sudo systemctl restart networking && sudo systemctl restart dhcpcd'); }">{{ _('Restore default command') }}</button>
         <p class="help-block">{{ _('Command to restart network services (must use sudo)') }}</p>
     </div>
 </div>
@@ -57,6 +61,7 @@
         <input type="number" class="input-small" min="300" data-bind="value: settings.plugins.networkrecovery.reboot_delay">
         <label>{{ _('Reboot Command:') }}</label>
         <input type="text" class="input-block-level" data-bind="value: settings.plugins.networkrecovery.reboot_command" placeholder="sudo reboot">
+        <button type="button" class="btn btn-mini" data-bind="click: function() { settings.plugins.networkrecovery.reboot_command('sudo reboot'); }">{{ _('Restore default command') }}</button>
         <p class="help-block">{{ _('Command to reboot the system (will not run during active print)') }}</p>
     </div>
 </div>

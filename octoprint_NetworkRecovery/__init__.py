@@ -23,6 +23,7 @@ class NetworkRecoveryPlugin(
             check_interval=180,
             interface_reset_enabled=True,
             interface_reset_delay=60,
+            interface_reset_command="sudo ip link set wlan0 down && sudo ip link set wlan0 up && sudo ip link set eth0 down && sudo ip link set eth0 up",
             network_restart_enabled=True,
             network_restart_delay=300,
             reboot_enabled=True,
@@ -110,8 +111,8 @@ class NetworkRecoveryPlugin(
     def _trigger_interface_reset(self):
         self._logger.warning("Triggering interface reset...")
         try:
-            os.system('sudo ip link set wlan0 down; sudo ip link set wlan0 up')
-            os.system('sudo ip link set eth0 down; sudo ip link set eth0 up')
+            cmd = self._settings.get(["interface_reset_command"])
+            os.system(cmd)
             self._stages_triggered.add("interface_reset")
             self._logger.info("Interface reset completed")
         except Exception:
@@ -183,15 +184,15 @@ class NetworkRecoveryPlugin(
                 displayVersion=self._plugin_version,
                 type="github_release",
                 current=self._plugin_version,
-                user="jonfairbanks",
-                repo="OctoPrint-NetworkHealth",
-                pip="https://github.com/jonfairbanks/OctoPrint-NetworkHealth/archive/{target}.zip"
+                user="gmlupatelli",
+                repo="OctoPrint-NetworkRecovery",
+                pip="https://github.com/gmlupatelli/OctoPrint-NetworkRecovery/archive/{target}.zip"
             )
         )
 
 
 __plugin_name__ = "Network Recovery"
-__plugin_version__ = "0.0.1"
+__plugin_version__ = "0.0.2"
 __plugin_description__ = "Monitors network connectivity and automatically recovers with progressive recovery stages"
 __plugin_pythoncompat__ = ">=2.7,<4"
 

@@ -5,11 +5,11 @@
 plugin_identifier = "networkrecovery"
 plugin_package = "octoprint_NetworkRecovery"
 plugin_name = "Network Recovery"
-plugin_version = "0.0.1"
+plugin_version = "0.0.2"
 plugin_description = """Monitors network connectivity and automatically recovers with progressive recovery stages"""
 plugin_author = "Gustavo Lupatelli"
 plugin_author_email = "gustavo.lupatelli@example.com"
-plugin_url = "https://github.com/jonfairbanks/OctoPrint-NetworkHealth"
+plugin_url = "https://github.com/gmlupatelli/OctoPrint-NetworkRecovery"
 plugin_license = "AGPLv3"
 plugin_requires = []
 plugin_additional_data = []

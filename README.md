@@ -1,8 +1,8 @@
 # OctoPrint-NetworkRecovery
 
-![GitHub top language](https://img.shields.io/github/languages/top/jonfairbanks/OctoPrint-NetworkHealth.svg)
-![GitHub last commit](https://img.shields.io/github/last-commit/jonfairbanks/OctoPrint-NetworkHealth.svg)
-![License](https://img.shields.io/github/license/jonfairbanks/OctoPrint-NetworkHealth.svg?style=flat)
+![GitHub top language](https://img.shields.io/github/languages/top/gmlupatelli/OctoPrint-NetworkRecovery.svg)
+![GitHub last commit](https://img.shields.io/github/last-commit/gmlupatelli/OctoPrint-NetworkRecovery.svg)
+![License](https://img.shields.io/github/license/gmlupatelli/OctoPrint-NetworkRecovery.svg?style=flat)
 
 #### Monitors OctoPrint network connectivity and automatically recovers from network failures
 
@@ -66,7 +66,7 @@ Configure the following options in the OctoPrint plugin settings:
 Install via the bundled [Plugin Manager](https://docs.octoprint.org/en/master/bundledplugins/pluginmanager.html)
 or manually using this URL:
 
-    https://github.com/jonfairbanks/OctoPrint-NetworkHealth/archive/master.zip
+  https://github.com/gmlupatelli/OctoPrint-NetworkRecovery/archive/master.zip
 
 ### Requirements
 
