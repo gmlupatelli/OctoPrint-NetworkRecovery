@@ -1,0 +1,69 @@
+<div class="form-group">
+    <label class="control-label">{{ _('Plugin Settings') }}</label>
+    <div class="controls">
+        <label class="checkbox">
+            <input type="checkbox" data-bind="checked: settings.plugins.networkrecovery.enabled">
+            {{ _('Enable Network Recovery') }}
+        </label>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="control-label">{{ _('Check Interval (seconds)') }}</label>
+    <div class="controls">
+        <input type="number" class="input-small" min="30" data-bind="value: settings.plugins.networkrecovery.check_interval">
+        <p class="help-block">{{ _('How often to check network connectivity') }}</p>
+    </div>
+</div>
+
+<h5>{{ _('Recovery Stages') }}</h5>
+
+<div class="form-group">
+    <label class="control-label">{{ _('Stage 1: Interface Reset') }}</label>
+    <div class="controls">
+        <label class="checkbox">
+            <input type="checkbox" data-bind="checked: settings.plugins.networkrecovery.interface_reset_enabled">
+            {{ _('Enable') }}
+        </label>
+        <label>{{ _('Delay (seconds):') }}</label>
+        <input type="number" class="input-small" min="10" data-bind="value: settings.plugins.networkrecovery.interface_reset_delay">
+        <p class="help-block">{{ _('After network failure, how long before resetting interfaces (ip link down/up)') }}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="control-label">{{ _('Stage 2: Network Service Restart') }}</label>
+    <div class="controls">
+        <label class="checkbox">
+            <input type="checkbox" data-bind="checked: settings.plugins.networkrecovery.network_restart_enabled">
+            {{ _('Enable') }}
+        </label>
+        <label>{{ _('Delay (seconds):') }}</label>
+        <input type="number" class="input-small" min="60" data-bind="value: settings.plugins.networkrecovery.network_restart_delay">
+        <label>{{ _('Restart Command:') }}</label>
+        <textarea class="input-block-level" rows="2" data-bind="value: settings.plugins.networkrecovery.network_restart_command" placeholder="sudo systemctl restart networking && sudo systemctl restart dhcpcd"></textarea>
+        <p class="help-block">{{ _('Command to restart network services (must use sudo)') }}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="control-label">{{ _('Stage 3: System Reboot') }}</label>
+    <div class="controls">
+        <label class="checkbox">
+            <input type="checkbox" data-bind="checked: settings.plugins.networkrecovery.reboot_enabled">
+            {{ _('Enable') }}
+        </label>
+        <label>{{ _('Delay (seconds):') }}</label>
+        <input type="number" class="input-small" min="300" data-bind="value: settings.plugins.networkrecovery.reboot_delay">
+        <label>{{ _('Reboot Command:') }}</label>
+        <input type="text" class="input-block-level" data-bind="value: settings.plugins.networkrecovery.reboot_command" placeholder="sudo reboot">
+        <p class="help-block">{{ _('Command to reboot the system (will not run during active print)') }}</p>
+    </div>
+</div>
+
+<div class="alert alert-info">
+    <strong>{{ _('Important:') }}</strong> {{ _('For commands to work without password prompt, add these lines to /etc/sudoers (use visudo):') }}
+    <pre>octoprint ALL=(ALL) NOPASSWD: /sbin/ip
+octoprint ALL=(ALL) NOPASSWD: /bin/systemctl
+octoprint ALL=(ALL) NOPASSWD: /sbin/reboot</pre>
+</div>

@@ -2,13 +2,13 @@
 
 ########################################################################################################################
 
-plugin_identifier = "networkhealth"
-plugin_package = "octoprint_NetworkHealth"
-plugin_name = "OctoPrint-NetworkHealth"
-plugin_version = "1.0.4"
-plugin_description = """Monitors the health of the Network connection and restarts it if necessary"""
-plugin_author = "Jon Fairbanks"
-plugin_author_email = "jon@fairbanks.io"
+plugin_identifier = "networkrecovery"
+plugin_package = "octoprint_NetworkRecovery"
+plugin_name = "Network Recovery"
+plugin_version = "0.0.1"
+plugin_description = """Monitors network connectivity and automatically recovers with progressive recovery stages"""
+plugin_author = "Gustavo Lupatelli"
+plugin_author_email = "gustavo.lupatelli@example.com"
 plugin_url = "https://github.com/jonfairbanks/OctoPrint-NetworkHealth"
 plugin_license = "AGPLv3"
 plugin_requires = []

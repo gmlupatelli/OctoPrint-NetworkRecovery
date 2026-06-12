@@ -1,4 +1,4 @@
 include README.md
-recursive-include octoprint_NetworkHealth/templates *
-recursive-include octoprint_NetworkHealth/translations *
-recursive-include octoprint_NetworkHealth/static *
+recursive-include octoprint_NetworkRecovery/templates *
+recursive-include octoprint_NetworkRecovery/translations *
+recursive-include octoprint_NetworkRecovery/static *
